@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciador de torneios</title>
+    <link rel="stylesheet" href="style/output.css">
+</head>
+<body class="w-screen h-screen bg-neutral-100 overflow-hidden">
+    <header class="flex justify-end h-[15vh] w-4/5 m-auto p-5">
+        <nav class="w-2/3 h-full">
+            <ul class="w-full flex justify-end gap-5 items-center h-full">
+                <li class="font-black text-xl capitalize border-b p-2 cursor-pointer" onclick="showAddTeamForm()">
+                    Adicionar time
+                </li>
+                <li class="hidden font-black text-xl capitalize border-b p-2 cursor-pointer" id="AddMatchLink" onclick="showAddMatchForm()">
+                    Adicionar Partida
+                </li>
+            </ul>
+        </nav>
+    </header>
+    <div class="hidden fixed h-[8vh] flex justify-center w-full z-100" id="Err">
+        <div class="min-w-1/5 bg-red-500 text-white font-black text-2xl flex justify-start p-5 gap-10 items-center rounded-normal [&_svg]:w-[40px] [&_svg]:h-[40px]">
+            <svg viewBox="-0.5 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M10.8809 16.15C10.8809 16.0021 10.9101 15.8556 10.967 15.7191C11.024 15.5825 11.1073 15.4586 11.2124 15.3545C11.3175 15.2504 11.4422 15.1681 11.5792 15.1124C11.7163 15.0567 11.8629 15.0287 12.0109 15.03C12.2291 15.034 12.4413 15.1021 12.621 15.226C12.8006 15.3499 12.9399 15.5241 13.0211 15.7266C13.1024 15.9292 13.122 16.1512 13.0778 16.3649C13.0335 16.5786 12.9272 16.7745 12.7722 16.9282C12.6172 17.0818 12.4204 17.1863 12.2063 17.2287C11.9922 17.2711 11.7703 17.2494 11.5685 17.1663C11.3666 17.0833 11.1938 16.9426 11.0715 16.7618C10.9492 16.5811 10.8829 16.3683 10.8809 16.15ZM11.2408 13.42L11.1008 8.20001C11.0875 8.07453 11.1008 7.94766 11.1398 7.82764C11.1787 7.70761 11.2424 7.5971 11.3268 7.5033C11.4112 7.40949 11.5144 7.33449 11.6296 7.28314C11.7449 7.2318 11.8697 7.20526 11.9958 7.20526C12.122 7.20526 12.2468 7.2318 12.3621 7.28314C12.4773 7.33449 12.5805 7.40949 12.6649 7.5033C12.7493 7.5971 12.813 7.70761 12.8519 7.82764C12.8909 7.94766 12.9042 8.07453 12.8909 8.20001L12.7609 13.42C12.7609 13.6215 12.6809 13.8149 12.5383 13.9574C12.3958 14.0999 12.2024 14.18 12.0009 14.18C11.7993 14.18 11.606 14.0999 11.4635 13.9574C11.321 13.8149 11.2408 13.6215 11.2408 13.42Z" fill="#ffffff"></path> <path d="M12 21.5C17.1086 21.5 21.25 17.3586 21.25 12.25C21.25 7.14137 17.1086 3 12 3C6.89137 3 2.75 7.14137 2.75 12.25C2.75 17.3586 6.89137 21.5 12 21.5Z" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
+            <span id="errMessage" >erro inesperado</span>
+            <button>
+                X
+            </button>
+        </div>
+    </div>
+    <main class="w-full h-full">
+        <aside id="addTeamModal" class="hidden indent-0 w-full h-full fixed left-0 top-0 bg-black/50 ">
+            <div class="w-sm min-h-40 h-fit p-5 m-auto bg-neutral-50 shadow-2xl rounded-normal mt-[15%]">
+                <form id="addTeamForm">
+                    <h1 class="text-2xl font-black">Adicionar Time</h1>
+                    <div>
+                        <label for="team" class="py-2">Nome do Time</label>
+                        <input 
+                            type="text" 
+                            id="team"
+                            minlength="1"
+                            name="teamName"
+                            class="w-full border rounded-normal px-2 py-1"
+                            >
+                        </div>
+                    </form>
+                    <div class="w-full flex justify-between items-center mt-5">
+                        <button class="px-2 py-1 font-black min-w-2/5 border rounded-normal cursor-pointer hover:scale-105 transition-all" onclick="hiddenAddTeamForm()">
+                            Sair
+                        </button>
+                        <button class="px-2 py-1 font-black min-w-2/5 bg-black text-white rounded-normal cursor-pointer hover:scale-105 transition-all" id="addTeamButton">
+                            Adicionar
+                        </button>
+                    </div>
+            </div>
+        </aside>
+        <aside id="addMatchModal" class="hidden indent-0 w-full h-full fixed left-0 top-0 bg-black/50 ">
+            <div class="w-lg min-h-60 h-fit p-5 m-auto bg-neutral-50 shadow-2xl rounded-normal mt-[15%]">
+                <form id="addMatchForm">
+                    <h1 class="text-2xl font-black">Adicionar Partida</h1>
+                    <fieldset class="flex gap-5">
+                    <div>
+                         <div>
+                            <label for="selectTeam1" class="py-2 block font-medium">Time 1</label>
+                            <select name="selectTeam1" id="selectTeam1" class="border w-full p-2 rounded-normal">
+                                
+                            </select>
+                        </div>
+                        <div>
+                            <label for="golsQuantity1">Quantidade de gols</label>
+                            <input type="number" name="golsQuantity1" id="golsQuantity1" class="border w-full p-1 rounded-normal" value="0">
+                        </div>
+                    </div>
+                    <div>
+                         <div>
+                            <label for="selectTeam2" class="py-2 block font-medium">Time 2</label>
+                            <select name="selectTeam2" id="selectTeam2" class="border w-full p-2 rounded-normal">
+                                
+                            </select>
+                        </div>
+                        <div>
+                            <label for="golsQuantity2">Quantidade de gols</label>
+                            <input type="number" name="golsQuantity2" id="golsQuantity2" class="border w-full p-1 rounded-normal" value="0">
+                        </div>
+                    </div>
+                </fieldset>
+                </form>
+                    <div class="w-full flex justify-between items-center mt-5">
+                        <button class="px-2 py-1 font-black min-w-2/5 border rounded-normal cursor-pointer hover:scale-105 transition-all" onclick="hiddenAddMatchForm()">
+                            Sair
+                        </button>
+                        <button class="px-2 py-1 font-black min-w-2/5 bg-black text-white rounded-normal cursor-pointer hover:scale-105 transition-all" id="addMatchButton">
+                            Adicionar
+                        </button>
+                    </div>
+            </div>
+        </aside>
+        <section class="h-full w-full block" id="content">
+            <div class="w-4/5 m-auto flex justify-around items-center h-[25%] p-5 gap-10">
+                <div class="min-w-sm w-1/3 bg-card text-text text-3xl shadow-2xl font-black rounded-normal h-full flex flex-col p-5 [&_svg]:w-[50px] [&_svg]:h-[50px] [&_svg]:mt-5">
+                    <svg class="mt-5" height="50px" width="50px" version="1.1" id="_x32_" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512" xml:space="preserve" fill="#000000"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <style type="text/css"> .st0{fill:var(--color-text);} </style> <g> <path class="st0" d="M435.95,287.525c32.51,0,58.87-26.343,58.87-58.853c0-32.51-26.361-58.871-58.87-58.871 c-32.502,0-58.863,26.361-58.863,58.871C377.088,261.182,403.448,287.525,435.95,287.525z"></path> <path class="st0" d="M511.327,344.251c-2.623-15.762-15.652-37.822-25.514-47.677c-1.299-1.306-7.105-1.608-8.673-0.636 c-11.99,7.374-26.074,11.714-41.19,11.714c-15.099,0-29.184-4.34-41.175-11.714c-1.575-0.972-7.373-0.67-8.672,0.636 c-2.757,2.757-5.765,6.427-8.698,10.683c7.935,14.94,14.228,30.81,16.499,44.476c2.27,13.7,1.533,26.67-2.138,38.494 c13.038,4.717,28.673,6.787,44.183,6.787C476.404,397.014,517.804,382.987,511.327,344.251z"></path> <path class="st0" d="M254.487,262.691c52.687,0,95.403-42.716,95.403-95.402c0-52.67-42.716-95.386-95.403-95.386 c-52.678,0-95.378,42.716-95.378,95.386C159.109,219.975,201.808,262.691,254.487,262.691z"></path> <path class="st0" d="M335.269,277.303c-2.07-2.061-11.471-2.588-14.027-1.006c-19.448,11.966-42.271,18.971-66.755,18.971 c-24.466,0-47.3-7.005-66.738-18.971c-2.555-1.583-11.956-1.055-14.026,1.006c-16.021,16.004-37.136,51.782-41.384,77.288 c-10.474,62.826,56.634,85.508,122.148,85.508c65.532,0,132.639-22.682,122.165-85.508 C372.404,329.085,351.289,293.307,335.269,277.303z"></path> <path class="st0" d="M76.049,287.525c32.502,0,58.862-26.343,58.862-58.853c0-32.51-26.36-58.871-58.862-58.871 c-32.511,0-58.871,26.361-58.871,58.871C17.178,261.182,43.538,287.525,76.049,287.525z"></path> <path class="st0" d="M115.094,351.733c2.414-14.353,9.225-31.253,17.764-46.88c-2.38-3.251-4.759-6.083-6.955-8.279 c-1.299-1.306-7.097-1.608-8.672-0.636c-11.991,7.374-26.076,11.714-41.182,11.714c-15.108,0-29.202-4.34-41.183-11.714 c-1.568-0.972-7.382-0.67-8.681,0.636c-9.887,9.854-22.882,31.915-25.514,47.677c-6.468,38.736,34.924,52.762,75.378,52.762 c14.437,0,29.016-1.777,41.459-5.84C113.587,379.108,112.757,365.835,115.094,351.733z"></path> </g> </g></svg>
+                    <span id="teamsQuantity">Quantidade de Times: 0</span>
+                </div>
+                <div class="min-w-sm w-1/3 bg-card text-text text-3xl shadow-2xl font-black rounded-normal h-full flex flex-col p-5 [&_svg]:w-[50px] [&_svg]:h-[50px] [&_svg]:mt-5">
+                    <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="var(--color-text)" class="bi bi-trophy "><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M2.5.5A.5.5 0 0 1 3 0h10a.5.5 0 0 1 .5.5c0 .538-.012 1.05-.034 1.536a3 3 0 1 1-1.133 5.89c-.79 1.865-1.878 2.777-2.833 3.011v2.173l1.425.356c.194.048.377.135.537.255L13.3 15.1a.5.5 0 0 1-.3.9H3a.5.5 0 0 1-.3-.9l1.838-1.379c.16-.12.343-.207.537-.255L6.5 13.11v-2.173c-.955-.234-2.043-1.146-2.833-3.012a3 3 0 1 1-1.132-5.89A33.076 33.076 0 0 1 2.5.5zm.099 2.54a2 2 0 0 0 .72 3.935c-.333-1.05-.588-2.346-.72-3.935zm10.083 3.935a2 2 0 0 0 .72-3.935c-.133 1.59-.388 2.885-.72 3.935zM3.504 1c.007.517.026 1.006.056 1.469.13 2.028.457 3.546.87 4.667C5.294 9.48 6.484 10 7 10a.5.5 0 0 1 .5.5v2.61a1 1 0 0 1-.757.97l-1.426.356a.5.5 0 0 0-.179.085L4.5 15h7l-.638-.479a.501.501 0 0 0-.18-.085l-1.425-.356a1 1 0 0 1-.757-.97V10.5A.5.5 0 0 1 9 10c.516 0 1.706-.52 2.57-2.864.413-1.12.74-2.64.87-4.667.03-.463.049-.952.056-1.469H3.504z"></path> </g></svg>
+                    <span id="matchStatusText">Partidas: 0 / 0</span>
+                    <p id="matchRemainingText" class="text-[16px] font-light text-wrap my-2">
+                        Adicione pelo menos 4 times para calcular o total de jogos.
+                    </p>
+                </div>
+                <div class="min-w-sm w-1/3 bg-gray-200 text-text text-3xl shadow-2xl font-black rounded-normal h-full flex flex-col p-5 [&_svg]:w-[50px] [&_svg]:h-[50px] [&_svg]:mt-5 hover:scale-110 transition-all cursor-not-allowed" id="cardResult">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M3 9H21M3 15H21M9 9L9 20M15 9L15 20M6.2 20H17.8C18.9201 20 19.4802 20 19.908 19.782C20.2843 19.5903 20.5903 19.2843 20.782 18.908C21 18.4802 21 17.9201 21 16.8V7.2C21 6.0799 21 5.51984 20.782 5.09202C20.5903 4.71569 20.2843 4.40973 19.908 4.21799C19.4802 4 18.9201 4 17.8 4H6.2C5.0799 4 4.51984 4 4.09202 4.21799C3.71569 4.40973 3.40973 4.71569 3.21799 5.09202C3 5.51984 3 6.07989 3 7.2V16.8C3 17.9201 3 18.4802 3.21799 18.908C3.40973 19.2843 3.71569 19.5903 4.09202 19.782C4.51984 20 5.07989 20 6.2 20Z" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
+                    Resultado ->
+                    <p class="text-[16px] font-light my-2">
+                        é Necessario que todas as partidas tenham seus resultados
+                    </p>
+                </div>
+            </div>
+        </section>
+        <section class="hidden w-full" id="table">
+            <div class="mt-[36px] w-4/5 m-auto h-max overflow-x-auto border border-slate-300 rounded-lg shadow-2xl bg-white">
+                <table class="table-fixed w-full h-max [&_th]:pt-[25px] rounded-lg text-slate-900 text-[14px] [&_th]:px-[8px]">
+                    <thead class="[&_th]:text-left [&_tr]:h-[91px] px-[84px]">
+                        <tr> <th>Posição</th>
+                            <th>Time</th>
+                            <th>Pontos</th>
+                            <th>Total de gols</th>
+                        </tr>
+                    </thead>
+                    <tbody class="[&_tr]:border-t [&_tr]:border-slate-300 [&_tr]:h-[97px] [&_td]:px-[8px]" id="tableBody"></tbody>
+                </table>
+            </div>
+            <button class="px-2 py-1 font-black w-sm mx-50 my-20 bg-black text-white rounded-normal cursor-pointer hover:scale-105 transition-all" onclick="showMain()">
+                Voltar
+            </button>
+    </section>
+    </main>
+    <script src="js/index.js"></script>
+</body>
+</html>

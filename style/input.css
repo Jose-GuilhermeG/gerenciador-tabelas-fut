@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+@theme{
+    --radius-normal : 10px;
+    --color-card : white;
+    --color-text: black;
+}
